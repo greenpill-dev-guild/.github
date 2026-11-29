@@ -9,7 +9,7 @@ The 2026-05-28 `guild-grant-scout` run exposed two coupled failure modes:
 - Linear access depended on an OAuth connector that can lapse in unattended cron runs.
 - The routine treated prior proposal materials as prior awards, which let an unverified "Evidence Commons" / NLnet track-record claim enter grant-planning context.
 
-The immediate routine prompt was later hardened in `routines/claude/guild-grant-scout.md`.
+The immediate routine prompt was later hardened in `routines/claude/guild-grant-scout.md`. That file left this repository in November 2026.
 
 ## Root Causes
 
@@ -29,7 +29,7 @@ The immediate routine prompt was later hardened in `routines/claude/guild-grant-
 
 See:
 
-- `routines/claude/guild-grant-scout.md`
+- `routines/claude/guild-grant-scout.md` (removed November 2026; git history keeps it)
 - `docs/linear-operating-model.md`
 - `routines/grant-application.md`
 
