@@ -4,7 +4,7 @@
 
 These are **documentation, not enforcement**. Each playbook describes how the guild has agreed to handle a recurring flow. Anyone in the guild can adopt or adapt them; project teams can override locally as needed.
 
-Distinct from [`claude/`](./claude/) - that subfolder holds source-of-truth prompts for **scheduled Claude automations**. The playbooks here describe manual guild processes; the Claude routines automate grant scouting and meeting-note filing.
+The playbooks here describe manual guild processes. Scheduled routines are kept outside this repository; see [Automated routines](#automated-routines).
 
 ## Index
 
@@ -26,22 +26,15 @@ Distinct from [`claude/`](./claude/) - that subfolder holds source-of-truth prom
 - [drive-orchestration.md](./drive-orchestration.md) - Shared Drive folder taxonomy and sorting flow
 - [responsible-disclosure.md](./responsible-disclosure.md) - How we handle security disclosures from external researchers
 
-### Automated (Claude routines)
+### Automated routines
 
-All cadences UTC.
-
-- [claude/guild-grant-scout.md](./claude/guild-grant-scout.md) - Fri 18:00 UTC (Fri morning PT) Green Goods grant scout: weekly deadline radar, window watch, a shortlist of leads for a person to tick, Growth issues for the ticked rows, a `#growth` heartbeat and a Drive memo
-- [claude/drive-map.md](./claude/drive-map.md) - reference for the Drive queries the routines may run (not a routine)
-
-Retired routines, and where their work went, are listed in [claude/README.md](./claude/README.md#retired-routines). Their specs left this folder on 2026-11-07; git history keeps them.
-
-See [claude/README.md](./claude/README.md) for environment setup, schedule overview, model tiering, and the manual-skill overlap policy.
+The guild's scheduled routines no longer live in this repository. They run from the maintainer's own setup. Earlier specs, including the grant scout, stay in git history; the last ones left `routines/claude/` in November 2026.
 
 ## Manual Playbooks Vs Scheduled Routines
 
 The top-level `routines/*.md` files are manual playbooks. They are not live Claude Code routines and they do not run on a schedule. The guild uses them as shared operating agreements for humans, onboarding references, and source context that Claude can read when a scheduled routine needs the relevant process shape.
 
-The live scheduled automations are only the prompts under [`claude/`](./claude/). If a manual playbook should become automated, promote it deliberately into `claude/` with a clear trigger, connector set, output, and guardrails.
+Scheduled automations are no longer kept in this repository. To automate a playbook, raise it with the maintainers. Its spec lives with the setup that runs it, with a clear trigger, connector set, output, and guardrails.
 
 ## Conventions
 
@@ -62,4 +55,4 @@ If your project has a routine that other guild projects could benefit from:
 
 - Project-specific runbooks (live in the project repo)
 - Personal workflows (live in your own notes)
-- Code or executable scripts at the top level (reusable workflow YAML lives under [../.github/workflows/](../.github/workflows/); scheduled Claude routine prompts live under [claude/](./claude/))
+- Code or executable scripts at the top level (reusable workflow YAML lives under [../.github/workflows/](../.github/workflows/); scheduled routine prompts are kept outside this repository)
