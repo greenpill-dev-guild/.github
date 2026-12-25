@@ -192,13 +192,15 @@ export const CHECKS = [
     title: 'Kit skills have their repository adapter',
     run(repo) {
       // A kit skill is one of the five shared skills that reads .agents/adapter.md;
-      // a repository's own skill of the same name does not count.
-      const kit = ['review', 'debug', 'plan', 'ship', 'research'].filter((name) =>
+      // a repository's own skill of the same name does not count. ship-change was called ship until
+      // 2026-12-24: repositories that still carry the old name are checked too, and both read ## ship.
+      const kit = ['review', 'debug', 'plan', 'ship-change', 'ship', 'research'].filter((name) =>
         ['.agents/skills', '.claude/skills'].some((dir) => /\.agents\/adapter\.md/.test(read(path.join(repo, dir, name, 'SKILL.md')) || '')));
       if (!kit.length) return { status: 'ok', detail: 'no kit skills, so no adapter needed' };
       const text = read(path.join(repo, '.agents', 'adapter.md'));
       if (text === null) return { status: 'warn', detail: `${kit.join(', ')} read .agents/adapter.md, which is missing, so they run on their defaults` };
-      const missing = ['checks', ...kit].filter((section) => !new RegExp(`^## ${section}\\s*$`, 'm').test(text));
+      const sections = new Set(['checks', ...kit.map((name) => (name === 'ship-change' ? 'ship' : name))]);
+      const missing = [...sections].filter((section) => !new RegExp(`^## ${section}\\s*$`, 'm').test(text));
       return missing.length ? { status: 'warn', detail: `.agents/adapter.md has no ${missing.map((s) => `## ${s}`).join(', ')}` } : { status: 'ok', detail: `sections for ${kit.join(', ')}` };
     },
   },
